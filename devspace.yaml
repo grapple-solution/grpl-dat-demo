@@ -2,22 +2,18 @@ version: v2beta1
 name: grpl-dat-demo
 imports:
   - git: https://bitbucket.org/wolke7-patrick/grapple-central-build-pipeline.git
-
 vars:
   APP_NAME: "dat-demo"
   IMAGE_REGISTRY: "grpl"
   IMAGE_REPO: "grpl-dat-demo"
-
   APP_IMAGE: "${IMAGE_REGISTRY}/${IMAGE_REPO}"
   TEST_IMAGE: "${IMAGE_REGISTRY}/${IMAGE_REPO}-test"
   DATA_IMAGE: "${IMAGE_REGISTRY}/${IMAGE_REPO}-data"
   MODULES_IMAGE: "${IMAGE_REGISTRY}/${IMAGE_REPO}-modules"
-
   APP_DOCKERFILE: "Dockerfile"
   TEST_DOCKERFILE: "Dockerfile.test"
   DATA_DOCKERFILE: "Dockerfile.data"
   MODULES_DOCKERFILE: "Dockerfile.modules"
-
   # here you need to define the images to build and their coresponding dockerfiles
   IMAGES: "${APP_IMAGE}:${TAG} ${TEST_IMAGE}:${TAG} ${MODULES_IMAGE}:${TAG} ${DATA_IMAGE}:${TAG}"
   DOCKERFILES: "${APP_DOCKERFILE} ${TEST_DOCKERFILE} ${MODULES_DOCKERFILE} ${DATA_DOCKERFILE}"
@@ -150,7 +146,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: gruim
       grpl.io/resourceName: ${APP_NAME}-gras-gruim
-    devImage: grpl/gruim:0.3.64.pr-197
+    devImage: grpl/gruim2:0.0.9
     # Build assets before starting the gruim dev server.
     command:
       - sh
@@ -177,8 +173,8 @@ dev:
         startContainer: true
         excludePaths:
           - README.md
-        # - name: OPENAPI_URL
-        #   value: "http://dev-app-grapi.grpl-cli.grapple-demo.com/openapi.json"
+          # - name: OPENAPI_URL
+          #   value: "http://dev-app-grapi.grpl-cli.grapple-demo.com/openapi.json"
     # restartHelper:
     #   inject: true
     #   path: "export DEV=true && ./rebuild-assets.sh"
@@ -190,7 +186,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: gruim
       grpl.io/resourceName: ${APP_NAME}-grascache-gruim
-    devImage: grpl/gruim:0.3.64.pr-197
+    devImage: grpl/gruim2:0.0.9
     command:
       - sh
       - -c
@@ -225,7 +221,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: grapi
       grpl.io/resourceName: ${APP_NAME}-gras-grapi
-    devImage: grpl/loopback:0.4.28
+    devImage: grpl/loopback:0.4.33
     env:
       - name: DEV
         value: "true"
@@ -266,7 +262,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: grapi
       grpl.io/resourceName: ${APP_NAME}-grascache-grapi
-    devImage: grpl/loopback:0.4.28
+    devImage: grpl/loopback:0.4.33
     env:
       - name: DEV
         value: "true"
@@ -286,7 +282,6 @@ commands:
     command: |-
       devspace enter --label-selector app.kubernetes.io/name=grapi npm run build && \
       devspace enter --label-selector app.kubernetes.io/name=grapi npm run migrate
-
 # Define dependencies to other projects with a devspace.yaml
 # dependencies:
 #   api:
@@ -310,7 +305,6 @@ profiles:
         path: images.data.buildKit
       - op: remove
         path: images.modules.buildKit
-
   - name: remove-buildkit-on-linux
     activation:
       - vars:

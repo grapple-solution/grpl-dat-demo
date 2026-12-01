@@ -32,6 +32,25 @@ export const adminModuleCss = `
   --multi-item-outline: 1px solid rgb(var(--dat-line-strong));
   --multi-item-active-outline: 1px solid rgb(var(--dat-accent));
   --multi-item-clear-icon-color: rgb(var(--dat-muted));
+  /* gruim2 (shadcn) colour tokens: its dropdown lists, chips, menus and inputs
+     are coloured from these, not from the svelte-select variables above. Without
+     them they keep gruim2's light defaults under this theme's (dark-mode) ink. */
+  --foreground: rgb(var(--dat-ink));
+  --card: rgb(var(--dat-surface));
+  --card-foreground: rgb(var(--dat-ink));
+  --popover: rgb(var(--dat-surface));
+  --popover-foreground: rgb(var(--dat-ink));
+  --muted: rgb(var(--dat-sunken));
+  --muted-foreground: rgb(var(--dat-muted));
+  --accent: rgb(var(--dat-accent-soft));
+  --accent-foreground: rgb(var(--dat-ink));
+  --secondary: rgb(var(--dat-sunken));
+  --secondary-foreground: rgb(var(--dat-ink));
+  --border: rgb(var(--dat-line));
+  --input: rgb(var(--dat-line));
+  --primary: rgb(var(--dat-accent));
+  --primary-foreground: rgb(var(--dat-accent-ink));
+  --ring: rgb(var(--dat-accent));
 }
 
 #admin-list-table {
@@ -58,7 +77,7 @@ export const adminModuleCss = `
 #admin-list-table tbody tr:nth-child(odd) td,
 #admin-list-table tbody tr:nth-child(even) td {
   background: rgb(var(--dat-surface)) !important;
-  color: rgb(var(--dat-ink)) !important;
+  color: rgb(var(--dat-cell-ink)) !important;
 }
 
 #admin-list-table {

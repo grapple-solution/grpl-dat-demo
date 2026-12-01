@@ -22,8 +22,8 @@ vehicle lists all use this cache layer.
 ## AI search and AI Chat
 
 Both AI tabs use the cache layer's MCP server `dat-search`. It is read-only and
-limited to the vehicle drilldown: `MCP_CONFIGS` in
-`chart/templates/dat-config.yaml` (and the `dat-cache-api` service in
+limited to the vehicle drilldown: `mcpConfigs` of `grases.grascache.grapi` in
+`chart/values.yaml` (and `MCP_CONFIGS` of the `dat-cache-api` service in
 `docker-compose.yaml`) is
 
 ```json
@@ -63,7 +63,7 @@ anything else. grapi serves it at `<cache grapi>/mcp/dat-search`.
   (`AppCache/AI-Chat`) unchanged, with `mcpEndpoint` set to the MCP server and
   the same glossary as `additionalMcpGuidelines`. gruim only exposes AI-Chat
   when the cache API's OpenAPI document has an `/mcp` path, i.e. with
-  `MCP_CONFIGS` set. The endpoint is the relative `/mcp/dat-search`, the same
+  `mcpConfigs` set. The endpoint is the relative `/mcp/dat-search`, the same
   path AI-Chat discovers in that document, so it reaches the server through
   the cache-layer gruim's `/api` proxy and is listed once.
 

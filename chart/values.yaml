@@ -16,7 +16,7 @@ grases:
       name: dat-demo
       runimages:
         image: grpl/loopback
-        tag: "0.4.32"
+        tag: "0.4.33"
       discoveredrepos: true
       ingress: true
       ssl: true
@@ -245,8 +245,8 @@ grases:
     gruim:
       name: dat-demo
       runimages:
-        image: grpl/gruim
-        tag: "0.3.66"
+        image: grpl/gruim2
+        tag: "0.0.9"
       ssl: true
       sslissuer: letsencrypt-grapple-demo
       autoscaling:
@@ -264,7 +264,7 @@ grases:
       name: dat-demo-cache
       runimages:
         image: grpl/loopback
-        tag: "0.4.32"
+        tag: "0.4.33"
       discoveredrepos: false
       ingress: true
       ssl: true
@@ -274,6 +274,35 @@ grases:
       extraSecrets:
         - dat-layer2-config
         - dat-demo-redis-account-default
+      # MCP servers of this grapi (was MCP_CONFIGS in templates/dat-config.yaml). 2+ servers -> also /mcp/all.
+      mcpConfigs:
+        dat-search:
+          enable: true
+          defaultInclude:
+            - "GET:dsearchtree/drilldowns/vehicle"
+            - "GET:dsearchtree/drilldowns/vehicle/*"
+            - "GET:dsearchtree/datecode2s/count"
+        dat-mcp:
+          enable: true
+      # AI configs served by grapi at /ai-configs/<key>, used by the gruim AI drilldown (aiDrilldown: "vehicle",
+      # the key is the drilldown name) and AI chat (aiChat: "catalogue"). byok: the user enters their own key.
+      aiConfigs:
+        vehicle:
+          type: drilldown
+          mode: byok
+          mcps:
+            - dat-search
+          maxSteps: 10
+          thinkingBudget: 512
+          guidelines: |
+            DAT vehicle catalogue (table datecode2). Labels are German. Levels (five, top-down; each level only offers values valid for the levels chosen above it): - fza, Vehicle type: Pkw, SUV, Kleintransporter = cars, SUVs and small vans; Kraftrad = motorbikes; Lastkraftwagen = trucks; Omnibus = buses; Transporter = vans. A query without a vehicle type means Pkw. Words naming a vehicle type (car, SUV, van, motorbike, truck, bus) are fully expressed by this level. - hst, Manufacturer: the brand. - otg, Model range: the model line as the manufacturer names it (numbers for some brands, names for others). Motorbikes and buses have no model range; cars without a model line have None. - ht, Model group: body style and generation, with the start of production in the label: <model> <body> (<generation code>)(<start>->). Body words belong here: Cabriolet/Cabrio, Coupe, Limousine/Lim. (saloon, sedan), Touring/Kombi/Avant (estate), Sportback, Roadster. - ut, Model / variant: the sales name of engine and trim. Trim words (sport, S line, M Sport, Edition, Business) belong to the variant. Choosing levels is strict: choose only levels the query names. A model group needs a body word, a generation code or a year in the query; a variant needs its sales name in the query. An engine word alone (TFSI, TSI, TDI, diesel, an engine size) never identifies a variant, because variant sales names need not match the engine; the engine columns below hold the real engine. A level the query does not name stays open, even when choosing it would narrow the result. When unsure, leave the level open. A year selects the generation: the model group whose start is on or before that year, the most recent such one. A year is fully expressed by the model group it selects; the catalogue has no year column. Engine and equipment facts are columns of the vehicle rows, not levels: - ccm: displacement in cm3 (text holding a number). L litres = ccm from L x 1000 - 50 to L x 1000 + 49. - kw: power in kW (text holding a number). 1 hp = 0.735 kW; a stated power is approximate, about 5 percent either side. - aZyl: number of cylinders (text holding a number). - avMoB: engine label, Motor <litres> Ltr. - <kW> kW <valves>V <technology>; it contains words such as TDI, TFSI, TSI or Diesel. - avGeB: gearbox label, e.g. Getriebe 6-Gang, Getriebe Automatik; automatic, DSG and S tronic appear as Automatik, Doppelkupplung and S-tronic. - Petrol cannot be expressed reliably: most petrol engines are labelled by their technology (TFSI, TSI and similar), only a few say Benzin. Colour has no column. Query pattern (placeholders, not real values): <brand> <model> <body> <year> <litres> <engine word> <power> = manufacturer <brand>, model range <model>, model group = the <body> group of the generation for <year>, variant open; <litres> = ccm range; <engine word> = avMoB contains it; <power> = kw range.
+        catalogue:
+          type: chat
+          mode: byok
+          mcps:
+            - dat-search
+          guidelines: |
+            DAT vehicle catalogue (table datecode2). Labels are German. Levels (five, top-down; each level only offers values valid for the levels chosen above it): - fza, Vehicle type: Pkw, SUV, Kleintransporter = cars, SUVs and small vans; Kraftrad = motorbikes; Lastkraftwagen = trucks; Omnibus = buses; Transporter = vans. A query without a vehicle type means Pkw. Words naming a vehicle type (car, SUV, van, motorbike, truck, bus) are fully expressed by this level. - hst, Manufacturer: the brand. - otg, Model range: the model line as the manufacturer names it (numbers for some brands, names for others). Motorbikes and buses have no model range; cars without a model line have None. - ht, Model group: body style and generation, with the start of production in the label: <model> <body> (<generation code>)(<start>->). Body words belong here: Cabriolet/Cabrio, Coupe, Limousine/Lim. (saloon, sedan), Touring/Kombi/Avant (estate), Sportback, Roadster. - ut, Model / variant: the sales name of engine and trim. Trim words (sport, S line, M Sport, Edition, Business) belong to the variant. Choosing levels is strict: choose only levels the query names. A model group needs a body word, a generation code or a year in the query; a variant needs its sales name in the query. An engine word alone (TFSI, TSI, TDI, diesel, an engine size) never identifies a variant, because variant sales names need not match the engine; the engine columns below hold the real engine. A level the query does not name stays open, even when choosing it would narrow the result. When unsure, leave the level open. A year selects the generation: the model group whose start is on or before that year, the most recent such one. A year is fully expressed by the model group it selects; the catalogue has no year column. Engine and equipment facts are columns of the vehicle rows, not levels: - ccm: displacement in cm3 (text holding a number). L litres = ccm from L x 1000 - 50 to L x 1000 + 49. - kw: power in kW (text holding a number). 1 hp = 0.735 kW; a stated power is approximate, about 5 percent either side. - aZyl: number of cylinders (text holding a number). - avMoB: engine label, Motor <litres> Ltr. - <kW> kW <valves>V <technology>; it contains words such as TDI, TFSI, TSI or Diesel. - avGeB: gearbox label, e.g. Getriebe 6-Gang, Getriebe Automatik; automatic, DSG and S tronic appear as Automatik, Doppelkupplung and S-tronic. - Petrol cannot be expressed reliably: most petrol engines are labelled by their technology (TFSI, TSI and similar), only a few say Benzin. Colour has no column. Query pattern (placeholders, not real values): <brand> <model> <body> <year> <litres> <engine word> <power> = manufacturer <brand>, model range <model>, model group = the <body> group of the generation for <year>, variant open; <litres> = ccm range; <engine word> = avMoB contains it; <power> = kw range.
       env:
         - name: RestDefaultLimit
           value: "1000"
@@ -337,8 +366,8 @@ grases:
     gruim:
       name: dat-demo-cache
       runimages:
-        image: grpl/gruim
-        tag: "0.3.66"
+        image: grpl/gruim2
+        tag: "0.0.9"
       ssl: true
       sslissuer: letsencrypt-grapple-demo
       autoscaling:
@@ -346,7 +375,7 @@ grases:
       style: '{"colors":{"primary":"#1451cb"}}'
       # SVELTE_APP_CUSTOM_CONFIG of the cache-layer gruim. `ai-drilldown.vehicle` is the
       # AI search box of the "AI search" tab: the vehicle drilldown, the read-only
-      # MCP server `dat-search` (MCP_CONFIGS in templates/dat-config.yaml) and the
+      # MCP server `dat-search` (mcpConfigs of grascache.grapi above) and the
       # glossary the model works with. `ai-chat.catalogue` is the "AI Chat" tab
       # (src/AiChat.svelte passes aiChat: "catalogue"): the same MCP server and the
       # same glossary as its guidelines. Keep the guidelines on ONE line without backslashes:
