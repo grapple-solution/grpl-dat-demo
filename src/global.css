@@ -11,6 +11,7 @@
   --dat-line: 226 232 240;
   --dat-line-strong: 203 213 225;
   --dat-ink: 15 23 42;
+  --dat-cell-ink: 0 0 0; /* table cell text: pure black in light mode */
   --dat-muted: 100 116 139;
   --dat-accent: 37 56 229;
   --dat-accent-hover: 29 44 196;
@@ -29,6 +30,7 @@
     --dat-line: 30 41 59;
     --dat-line-strong: 51 65 85;
     --dat-ink: 241 245 249;
+    --dat-cell-ink: 241 245 249; /* dark mode: same as --dat-ink */
     --dat-muted: 148 163 184;
     --dat-accent: 79 70 229;
     --dat-accent-hover: 99 102 241;

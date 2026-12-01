@@ -1,10 +1,11 @@
 <script lang="ts">
   import GeneratedSearch from "./GeneratedSearch.svelte";
   import { catalogueAiChat } from "./aiDrilldownConfig";
-  import { themeVariables } from "./gruimTheme";
+  import { adminModuleCss, themeVariables } from "./gruimTheme";
 </script>
 
-<!-- AI-Chat takes no css prop: the theme variables reach it from this wrapper -->
+<!-- gruim v1's AI-Chat takes no css prop: the theme variables reach it from this wrapper.
+     gruim2's takes `css` and sets its own colour tokens on its container, so it gets the theme there. -->
 <div style={themeVariables}>
 
 <GeneratedSearch
@@ -16,6 +17,7 @@
     // `ai-chat.catalogue` in the cache-layer gruim config (chart/values.yaml);
     // the provider API key stays the user's own, in their browser
     aiChat: catalogueAiChat,
+    css: adminModuleCss,
   }}
 />
 </div>
