@@ -659,7 +659,7 @@ tasks:
         # run dependency update in order to prevent issue on the first build
         helm dep up chart
 
-        helm upgrade --install {{.CHART_NAME}} {{.CHART_FOLDER}} ${VALUES_FILE_COMMAND} --namespace "{{.CHART_NAME_SHORT}}-{{.STAGE}}" --create-namespace -f ./chart/values-dev.yaml
+        helm upgrade --install {{.CHART_NAME}} {{.CHART_FOLDER}} ${VALUES_FILE_COMMAND} --namespace "{{.CHART_NAME_SHORT}}-g2" --create-namespace -f ./chart/values-dev.yaml
       - task: reset-values-file
 
   update-bitbucket-pr:

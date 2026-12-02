@@ -146,7 +146,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: gruim
       grpl.io/resourceName: ${APP_NAME}-gras-gruim
-    devImage: grpl/gruim2:0.0.9
+    devImage: grpl/gruim2:0.0.10
     # Build assets before starting the gruim dev server.
     command:
       - sh
@@ -186,7 +186,7 @@ dev:
     labelSelector:
       app.kubernetes.io/name: gruim
       grpl.io/resourceName: ${APP_NAME}-grascache-gruim
-    devImage: grpl/gruim2:0.0.9
+    devImage: grpl/gruim2:0.0.10
     command:
       - sh
       - -c

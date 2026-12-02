@@ -246,7 +246,7 @@ grases:
       name: dat-demo
       runimages:
         image: grpl/gruim2
-        tag: "0.0.9"
+        tag: "0.0.10"
       ssl: true
       sslissuer: letsencrypt-grapple-demo
       autoscaling:
@@ -367,7 +367,7 @@ grases:
       name: dat-demo-cache
       runimages:
         image: grpl/gruim2
-        tag: "0.0.9"
+        tag: "0.0.10"
       ssl: true
       sslissuer: letsencrypt-grapple-demo
       autoscaling:
